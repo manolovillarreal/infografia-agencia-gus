@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujo de Integración de Datos – Agencia GUS</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --teal-dark: #1a6b6b;
+    --teal: #2a9d8f;
+    --teal-light: #e0f5f3;
+    --teal-mid: #b2e6e1;
+    --blue-dark: #1d3557;
+    --blue: #457b9d;
+    --blue-light: #e8f1f8;
+    --green: #52b788;
+    --green-light: #d8f3e8;
+    --grey: #6b7280;
+    --grey-light: #f8fafc;
+    --grey-border: #e2e8f0;
+    --accent: #e76f51;
+    --accent-light: #fdeee9;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.10);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    color: var(--blue-dark);
+  }
+
+  /* ── WRAPPER ── */
+  .infographic {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    width: 100%;
+    background: linear-gradient(135deg, #1d3557 0%, #1a6b6b 55%, #2a9d8f 100%);
+    border-radius: var(--radius);
+    padding: 44px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .header h1 span { color: #7ee8d8; }
+  .header p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.78);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+    position: relative;
+  }
+  .header-dots {
+    position: absolute;
+    top: 16px; right: 20px;
+    display: flex; gap: 6px;
+  }
+  .header-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+  .header-dots span:first-child { background: rgba(255,255,255,0.55); }
+
+  /* ── ARROW CONNECTOR ── */
+  .arrow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    z-index: 2;
+  }
+  .arrow-line {
+    width: 3px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--teal), var(--blue));
+    border-radius: 2px;
+  }
+  .arrow-head {
+    width: 0; height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 12px solid var(--blue);
+  }
+
+  /* ── STEP LABEL ── */
+  .step-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-number {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    box-shadow: var(--shadow-md);
+    border: 1.5px solid var(--grey-border);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    border-radius: 20px 0 0 20px;
+  }
+  .card-teal::after  { background: linear-gradient(to bottom, var(--teal), var(--teal-dark)); }
+  .card-blue::after  { background: linear-gradient(to bottom, var(--blue), var(--blue-dark)); }
+  .card-green::after { background: linear-gradient(to bottom, var(--green), #40916c); }
+  .card-accent::after{ background: linear-gradient(to bottom, var(--accent), #c55e3e); }
+  .card-purple::after{ background: linear-gradient(to bottom, #7b5ea7, #5c3d8f); }
+
+  .card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--grey);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  /* ── SOURCE CARDS ── */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .source-item {
+    border-radius: var(--radius-sm);
+    padding: 18px 14px;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: transform 0.2s;
+  }
+  .source-item:hover { transform: translateY(-3px); }
+  .source-item.db   { background: var(--blue-light);  border-color: #bcd4e8; }
+  .source-item.json { background: var(--teal-light);  border-color: var(--teal-mid); }
+  .source-item.xls  { background: var(--green-light); border-color: #a3d9be; }
+
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .source-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+  }
+  .source-item h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+  }
+  .source-item p {
+    font-size: 11.5px;
+    color: var(--grey);
+    line-height: 1.5;
+  }
+
+  /* ── CONNECTION SECTION ── */
+  .connection-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0 18px;
+    flex-wrap: wrap;
+  }
+  .conn-source {
+    background: var(--grey-light);
+    border: 1.5px solid var(--grey-border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-dark);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .conn-arrow {
+    color: var(--teal);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .conn-tool {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    border-radius: 14px;
+    padding: 14px 20px;
+    text-align: center;
+    color: #fff;
+    min-width: 130px;
+    box-shadow: 0 4px 16px rgba(42,157,143,0.35);
+  }
+  .conn-tool .tool-icon { font-size: 24px; margin-bottom: 6px; }
+  .conn-tool h3 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .conn-tool p  { font-size: 11px; opacity: 0.85; }
+
+  .tools-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .tool-pill {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--teal-light); border: 1.5px solid var(--teal-mid);
+    border-radius: 30px; padding: 7px 15px;
+    font-size: 13px; font-weight: 600; color: var(--teal-dark);
+  }
+  .tool-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px;
+  }
+  .tool-card {
+    border-radius: 16px; padding: 20px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+    border: 1.5px solid transparent; position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tool-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.13); }
+  .tool-card.pq { background: linear-gradient(135deg,#e8f4fd,#d0e9f8); border-color: #a8d4f0; }
+  .tool-card.tb { background: linear-gradient(135deg,#e8f2ff,#d4e5fc); border-color: #a9c8f5; }
+  .tool-card-logo { height: 38px; display: flex; align-items: center; }
+  .tool-card-logo svg { height: 38px; width: auto; }
+  .tool-card-body h4 { font-size: 14px; font-weight: 700; color: var(--blue-dark); margin-bottom: 4px; }
+  .tool-card-body p { font-size: 12px; color: var(--grey); line-height: 1.5; }
+  .tool-card-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; border-radius: 20px;
+    padding: 4px 10px; margin-top: 2px; width: fit-content;
+  }
+  .tool-card.pq .tool-card-tag { background: rgba(0,114,206,0.12); color: #0072ce; }
+  .tool-card.tb .tool-card-tag { background: rgba(31,88,166,0.12); color: #1f58a6; }
+
+  /* ── CLEANING CHECKLIST ── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--green-light);
+    border: 1.5px solid #a3d9be;
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a4731;
+  }
+  .check-icon {
+    width: 26px; height: 26px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ── COMBINE SECTION ── */
+  .tables-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .mini-table {
+    background: var(--blue-light);
+    border: 1.5px solid #bcd4e8;
+    border-radius: 10px;
+    padding: 10px;
+    min-width: 80px;
+  }
+  .mini-table-header {
+    background: var(--blue);
+    border-radius: 5px;
+    height: 8px;
+    margin-bottom: 5px;
+  }
+  .mini-table-row {
+    height: 5px;
+    background: #d1e6f5;
+    border-radius: 3px;
+    margin-bottom: 3px;
+  }
+  .mini-table-row.short { width: 65%; }
+  .merge-arrow {
+    font-size: 22px;
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .merged-table {
+    background: linear-gradient(135deg, var(--blue-light) 0%, var(--teal-light) 100%);
+    border: 2px solid var(--teal-mid);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 110px;
+    box-shadow: 0 4px 14px rgba(42,157,143,0.18);
+  }
+  .merged-table .mini-table-header { background: var(--teal); }
+  .merged-table .mini-table-row { background: var(--teal-mid); }
+  .merged-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-top: 7px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ── VIZ SECTION ── */
+  .viz-dashboard {
+    background: var(--grey-light);
+    border: 1.5px solid var(--grey-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 4px;
+  }
+  .dash-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+  }
+  .dash-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .d1 { background: #ff6b6b; }
+  .d2 { background: #ffd166; }
+  .d3 { background: #06d6a0; }
+  .dash-title {
+    font-size: 11px; font-weight: 600;
+    color: var(--grey); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-left: 4px;
+  }
+  .charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+  }
+  .chart-box {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid var(--grey-border);
+  }
+  .chart-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--grey); margin-bottom: 10px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  /* Bar chart */
+  .bars { display: flex; align-items: flex-end; gap: 7px; height: 70px; }
+  .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .bar {
+    width: 100%; border-radius: 4px 4px 0 0;
+    transition: opacity 0.2s;
+  }
+  .bar-lbl { font-size: 9px; color: var(--grey); font-weight: 500; }
+  /* Donut */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; }
+  .donut-svg { width: 76px; height: 76px; }
+  .donut-legend { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--grey); font-weight: 500; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--grey-border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--teal-dark);
+    line-height: 1;
+  }
+  .kpi-lbl { font-size: 10px; color: var(--grey); margin-top: 4px; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  .footer {
+    width: 100%;
+    background: var(--blue-dark);
+    border-radius: var(--radius);
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-md);
+  }
+  .footer-left h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 400;
+  }
+  .footer-left p { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 3px; }
+  .footer-tag {
+    background: rgba(42,157,143,0.25);
+    border: 1px solid rgba(42,157,143,0.5);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #7ee8d8;
+    font-weight: 600;
+  }
+
+  @media(max-width: 560px) {
+    .sources-grid { grid-template-columns: 1fr; }
+    .checklist { grid-template-columns: 1fr; }
+    .charts-row { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .tables-visual { gap: 6px; }
+    .card { padding: 22px 18px; }
+    .header { padding: 32px 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="infographic">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-dots"><span></span><span></span><span></span></div>
+    <div class="header-badge"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:middle;">location_city</span> Agencia GUS · Gestión Urbana Sostenible</div>
+    <h1>Flujo de Integración de<br><span>Datos Urbanos</span></h1>
+    <p>Cómo los datos se transforman en información para la toma de decisiones municipales.</p>
+  </div>
+
+  <!-- ARROW 1 -->
+  <div class="arrow-connector">
+    <div class="arrow-line"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- STEP 1 – FUENTES -->
+  <div class="card card-teal">
+    <div class="step-label">
+      <div class="step-number" style="background:var(--teal-light);color:var(--teal-dark);">1</div>
+      <span class="step-title" style="color:var(--teal);">Fuentes de Datos</span>
+    </div>
+    <h2>¿De dónde provienen los datos?</h2>
+    <p class="card-desc">La organización recopila información urbana desde múltiples orígenes con diferentes estructuras y formatos.</p>
+    <div class="sources-grid">
+      <div class="source-item db">
+        <span class="source-icon material-symbols-rounded" style="color:#457b9d;">storage</span>
+        <h3>Base de Datos Relacional</h3>
+        <p>Registros estructurados de recolección de residuos y gestión urbana.</p>
+      </div>
+      <div class="source-item json">
+        <span class="source-icon material-symbols-rounded" style="color:#2a9d8f;">data_object</span>
+        <h3>Archivo JSON</h3>
+        <p>Datos de aplicaciones web y sensores urbanos distribuidos.</p>
+      </div>
+      <div class="source-item xls">
+        <span class="source-icon material-symbols-rounded" style="color:#52b788;">table_chart</span>
+        <h3>Archivo Excel</h3>
+        <p>Resultados de encuestas ciudadanas sobre reciclaje y servicios.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW 2 -->
+  <div class="arrow-connector">
+    <div class="arrow-line"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- STEP 2 – CONEXIÓN -->
+  <div class="card card-blue">
+    <div class="step-label">
+      <div class="step-number" style="background:var(--blue-light);color:var(--blue-dark);">2</div>
+      <span class="step-title" style="color:var(--blue);">Conexión de Datos</span>
+    </div>
+    <h2>Integración de múltiples fuentes</h2>
+    <p class="card-desc">Las fuentes se conectan mediante herramientas de preparación que permiten importar información de distintos formatos en un único flujo de trabajo.</p>
+
+    <div class="connection-visual">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="conn-source"><span class="material-symbols-rounded" style="font-size:16px;">storage</span> BD Relacional</div>
+        <div class="conn-source"><span class="material-symbols-rounded" style="font-size:16px;">data_object</span> JSON</div>
+        <div class="conn-source"><span class="material-symbols-rounded" style="font-size:16px;">table_chart</span> Excel</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <span class="conn-arrow">→</span>
+        <span class="conn-arrow">→</span>
+        <span class="conn-arrow">→</span>
+      </div>
+      <div class="conn-tool">
+        <div class="tool-icon"><span class="material-symbols-rounded" style="font-size:28px;">hub</span></div>
+        <h3>Herramienta de<br>Integración</h3>
+        <p>Importación unificada</p>
+      </div>
+    </div>
+
+    <div class="tool-cards">
+
+      <!-- Power Query card -->
+      <div class="tool-card pq">
+        <div class="tool-card-logo">
+          <!-- Power Query logo SVG -->
+          <svg viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power Query">
+            <!-- Green M-shape icon -->
+            <rect x="0" y="0" width="36" height="36" rx="6" fill="#217346"/>
+            <path d="M6 28 L6 8 L13 8 L18 20 L23 8 L30 8 L30 28 L25 28 L25 16 L20 28 L16 28 L11 16 L11 28 Z" fill="#ffffff"/>
+            <!-- Text -->
+            <text x="42" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#217346">Power</text>
+            <text x="42" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0072ce">Query</text>
+          </svg>
+        </div>
+        <div class="tool-card-body">
+          <h4>Microsoft Power Query</h4>
+          <p>Importa, transforma y combina datos desde múltiples fuentes dentro del ecosistema Microsoft.</p>
+        </div>
+        <span class="tool-card-tag">
+          <span class="material-symbols-rounded" style="font-size:13px;">transform</span>
+          ETL · Microsoft 365
+        </span>
+      </div>
+
+      <!-- Tableau Prep card -->
+      <div class="tool-card tb">
+        <div class="tool-card-logo">
+          <!-- Tableau Prep logo SVG -->
+          <svg viewBox="0 0 140 36" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tableau Prep">
+            <!-- Tableau icon grid -->
+            <rect x="0" y="0" width="36" height="36" rx="6" fill="#1f58a6"/>
+            <!-- Tableau cross/grid pattern -->
+            <rect x="16" y="4"  width="4" height="28" rx="2" fill="#ffffff" opacity="1"/>
+            <rect x="4"  y="16" width="28" height="4" rx="2" fill="#ffffff" opacity="1"/>
+            <rect x="10" y="10" width="4" height="4"  rx="1" fill="#ffffff" opacity="0.7"/>
+            <rect x="22" y="10" width="4" height="4"  rx="1" fill="#ffffff" opacity="0.7"/>
+            <rect x="10" y="22" width="4" height="4"  rx="1" fill="#ffffff" opacity="0.7"/>
+            <rect x="22" y="22" width="4" height="4"  rx="1" fill="#ffffff" opacity="0.7"/>
+            <!-- Text -->
+            <text x="44" y="15" font-family="Benton Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#1f58a6">Tableau</text>
+            <text x="44" y="29" font-family="Benton Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#e8742a">Prep Builder</text>
+          </svg>
+        </div>
+        <div class="tool-card-body">
+          <h4>Tableau Prep Builder</h4>
+          <p>Prepara y limpia datos visualmente con flujos intuitivos listos para análisis en Tableau.</p>
+        </div>
+        <span class="tool-card-tag">
+          <span class="material-symbols-rounded" style="font-size:13px;">account_tree</span>
+          Flujo visual · Tableau
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARROW 3 -->
+  <div class="arrow-connector">
+    <div class="arrow-line"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- STEP 3 – LIMPIEZA -->
+  <div class="card card-green">
+    <div class="step-label">
+      <div class="step-number" style="background:var(--green-light);color:#1a4731;">3</div>
+      <span class="step-title" style="color:var(--green);">Limpieza de Datos</span>
+    </div>
+    <h2>Depuración y estandarización</h2>
+    <p class="card-desc">Se aplican procesos de calidad para garantizar que la información sea precisa, consistente y libre de errores antes de ser analizada.</p>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-icon"><span class="material-symbols-rounded" style="font-size:15px;color:#fff;">content_copy</span></div>
+        <span>Eliminar registros duplicados</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><span class="material-symbols-rounded" style="font-size:15px;color:#fff;">build</span></div>
+        <span>Corregir valores nulos</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><span class="material-symbols-rounded" style="font-size:15px;color:#fff;">map</span></div>
+        <span>Estandarizar nombres de zonas</span>
+      </div>
+      <div class="check-item">
+        <div class="check-icon"><span class="material-symbols-rounded" style="font-size:15px;color:#fff;">calendar_month</span></div>
+        <span>Normalizar formatos de fecha</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW 4 -->
+  <div class="arrow-connector">
+    <div class="arrow-line"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- STEP 4 – COMBINACIÓN -->
+  <div class="card card-accent">
+    <div class="step-label">
+      <div class="step-number" style="background:var(--accent-light);color:#9a3520;">4</div>
+      <span class="step-title" style="color:var(--accent);">Combinación de Datos</span>
+    </div>
+    <h2>Unión de fuentes en un solo conjunto</h2>
+    <p class="card-desc">Los datos de diferentes orígenes se integran mediante procesos de unión o combinación de tablas, generando un dataset único y coherente.</p>
+
+    <div class="tables-visual">
+      <div class="mini-table">
+        <div class="mini-table-header"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+      </div>
+      <span class="merge-arrow">+</span>
+      <div class="mini-table">
+        <div class="mini-table-header"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+      </div>
+      <span class="merge-arrow">+</span>
+      <div class="mini-table">
+        <div class="mini-table-header"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+      </div>
+      <span class="merge-arrow">→</span>
+      <div class="merged-table">
+        <div class="mini-table-header"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+        <div class="mini-table-row short"></div>
+        <div class="mini-table-row"></div>
+        <div class="merged-label">Dataset Unificado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW 5 -->
+  <div class="arrow-connector">
+    <div class="arrow-line"></div>
+    <div class="arrow-head"></div>
+  </div>
+
+  <!-- STEP 5 – VISUALIZACIÓN -->
+  <div class="card card-purple">
+    <div class="step-label">
+      <div class="step-number" style="background:#ede9f7;color:#5c3d8f;">5</div>
+      <span class="step-title" style="color:#7b5ea7;">Visualización de Datos</span>
+    </div>
+    <h2>Dashboards e indicadores de gestión</h2>
+    <p class="card-desc">Los datos preparados se transforman en visualizaciones interactivas que apoyan la toma de decisiones en la gestión urbana municipal.</p>
+
+    <div class="viz-dashboard">
+      <div class="dash-header">
+        <div class="dash-dot d1"></div>
+        <div class="dash-dot d2"></div>
+        <div class="dash-dot d3"></div>
+        <span class="dash-title">Panel de Indicadores Urbanos · Agencia GUS</span>
+      </div>
+
+      <div class="charts-row">
+        <!-- Bar chart -->
+        <div class="chart-box">
+          <div class="chart-label">Recolección de Residuos por Zona</div>
+          <div class="bars">
+            <div class="bar-wrap">
+              <div class="bar" style="height:72%;background:linear-gradient(180deg,#2a9d8f,#1a6b6b);"></div>
+              <span class="bar-lbl">Norte</span>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar" style="height:55%;background:linear-gradient(180deg,#457b9d,#1d3557);"></div>
+              <span class="bar-lbl">Sur</span>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar" style="height:88%;background:linear-gradient(180deg,#2a9d8f,#1a6b6b);"></div>
+              <span class="bar-lbl">Centro</span>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar" style="height:62%;background:linear-gradient(180deg,#457b9d,#1d3557);"></div>
+              <span class="bar-lbl">Este</span>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar" style="height:45%;background:linear-gradient(180deg,#52b788,#40916c);"></div>
+              <span class="bar-lbl">Oeste</span>
+            </div>
+          </div>
+        </div>
+        <!-- Donut -->
+        <div class="chart-box">
+          <div class="chart-label">Participación Ciudadana</div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e2e8f0" stroke-width="5"/>
+              <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#2a9d8f" stroke-width="5"
+                stroke-dasharray="55 45" stroke-dashoffset="25" stroke-linecap="round"/>
+              <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#457b9d" stroke-width="5"
+                stroke-dasharray="25 75" stroke-dashoffset="-30" stroke-linecap="round"/>
+              <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#52b788" stroke-width="5"
+                stroke-dasharray="20 80" stroke-dashoffset="-55" stroke-linecap="round"/>
+              <text x="21" y="24" text-anchor="middle" font-size="7" font-weight="700" fill="#1d3557">78%</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#2a9d8f;"></div>Reciclaje</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#457b9d;"></div>Encuestas</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#52b788;"></div>Sensores</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-val">4.2k</div>
+          <div class="kpi-lbl">Registros procesados</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">12</div>
+          <div class="kpi-lbl">Zonas monitoreadas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">98%</div>
+          <div class="kpi-lbl">Calidad de datos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="arrow-connector">
+    <div class="arrow-line" style="background:linear-gradient(to bottom, var(--blue), var(--blue-dark));"></div>
+  </div>
+  <div class="footer">
+    <div class="footer-left">
+      <h3><span class="material-symbols-rounded" style="font-size:20px;vertical-align:middle;margin-right:6px;">location_city</span>Agencia GUS</h3>
+      <p>Gestión Urbana Sostenible · Datos para la ciudad del futuro</p>
+    </div>
+    <span class="footer-tag"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:middle;">check_circle</span> Decisiones basadas en datos</span>
+  </div>
+
+</div>
+</body>
+</html>
